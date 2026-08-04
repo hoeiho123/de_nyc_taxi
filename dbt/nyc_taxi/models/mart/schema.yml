@@ -1,0 +1,159 @@
+models:
+  - name: dim_zones
+    description: Taxi zone dimension table with location details
+
+    columns:
+      - name: location_id
+        description: Unique identifier for each taxi zone
+        data_tests:
+          - unique
+          - not_null
+
+      - name: borough
+        description: NYC borough name
+
+      - name: zone
+        description: Taxi zone name
+
+      - name: service_zone
+        description: Service zone classification
+
+
+  - name: fct_trips
+    description: Fact table containing enriched yellow taxi trip records.
+
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: trip_id
+        description: Unique trip identifier
+        data_type: text
+        data_tests:
+          - unique
+          - not_null
+
+      - name: vendor_id
+        description: Taxi technology provider ID
+        data_type: integer
+        data_tests:
+          - not_null
+
+      - name: vendor_name
+        description: Taxi technology provider name
+        data_type: text
+
+      - name: rate_code_id
+        description: Final rate code
+        data_type: integer
+
+      - name: pickup_location_id
+        description: Pickup TLC zone ID
+        data_type: integer
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_zones')
+                field: location_id
+
+      - name: pickup_borough
+        description: Pickup borough
+        data_type: text
+
+      - name: pickup_zone
+        description: Pickup taxi zone
+        data_type: text
+
+      - name: pickup_service_zone
+        description: Pickup service zone
+        data_type: text
+
+      - name: dropoff_location_id
+        description: Dropoff TLC zone ID
+        data_type: integer
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_zones')
+                field: location_id
+
+      - name: dropoff_borough
+        description: Dropoff borough
+        data_type: text
+
+      - name: dropoff_zone
+        description: Dropoff taxi zone
+        data_type: text
+
+      - name: dropoff_service_zone
+        description: Dropoff service zone
+        data_type: text
+
+      - name: pickup_datetime
+        description: Trip pickup timestamp
+        data_type: timestamp
+        data_tests:
+          - not_null
+
+      - name: dropoff_datetime
+        description: Trip dropoff timestamp
+        data_type: timestamp
+
+      - name: trip_duration_minutes
+        description: Calculated trip duration in minutes
+        data_type: bigint
+
+      - name: store_and_fwd_flag
+        description: Store-and-forward indicator
+        data_type: text
+
+      - name: passenger_count
+        description: Number of passengers
+        data_type: integer
+
+      - name: trip_distance
+        description: Trip distance in miles
+        data_type: numeric
+
+      - name: fare_amount
+        description: Meter fare
+        data_type: numeric
+
+      - name: extra
+        description: Extra charges
+        data_type: numeric
+
+      - name: mta_tax
+        description: MTA tax
+        data_type: numeric
+
+      - name: tip_amount
+        description: Tip amount
+        data_type: numeric
+
+      - name: tolls_amount
+        description: Toll charges
+        data_type: numeric
+
+      - name: improvement_surcharge
+        description: Improvement surcharge
+        data_type: numeric
+
+      - name: total_amount
+        description: Total fare charged
+        data_type: numeric
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        description: Payment type code
+        data_type: integer
+
+      - name: payment_type_description
+        description: Human-readable payment method
+        data_type: text
+
+      - name: batch_month
+        description: Source ingestion batch (YYYY-MM)
+        data_type: text

@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: int_trips
+    description: >
+      Intermediate model containing cleaned, deduplicated, and enriched yellow
+      taxi trip records. This model generates a surrogate trip key, enriches
+      trips with vendor and payment type descriptions, and calculates trip
+      duration for downstream analytical models.
+
+    columns:
+      - name: trip_id
+        description: Unique surrogate key identifying each trip.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: vendor_id
+        description: Taxi technology provider ID.
+        data_tests:
+          - not_null
+
+      - name: vendor_name
+        description: Human-readable taxi technology provider name.
+
+      - name: rate_code_id
+        description: Rate code applied to the trip.
+
+      - name: pickup_location_id
+        description: TLC Taxi Zone where the trip started.
+
+      - name: dropoff_location_id
+        description: TLC Taxi Zone where the trip ended.
+
+      - name: pickup_datetime
+        description: Timestamp when the trip began.
+        data_tests:
+          - not_null
+
+      - name: dropoff_datetime
+        description: Timestamp when the trip ended.
+
+      - name: trip_duration_minutes
+        description: Trip duration in minutes calculated from pickup and dropoff timestamps.
+
+      - name: passenger_count
+        description: Number of passengers recorded for the trip.
+
+      - name: trip_distance
+        description: Distance traveled in miles.
+
+      - name: store_and_fwd_flag
+        description: Indicates whether the trip record was stored in the taxi before transmission.
+
+      - name: fare_amount
+        description: Base fare charged for the trip.
+
+      - name: extra
+        description: Additional surcharges applied to the fare.
+
+      - name: mta_tax
+        description: Metropolitan Transportation Authority tax.
+
+      - name: tip_amount
+        description: Tip amount paid by the passenger.
+
+      - name: tolls_amount
+        description: Total toll charges incurred during the trip.
+
+      - name: improvement_surcharge
+        description: Improvement surcharge applied to the trip.
+
+      - name: total_amount
+        description: Total amount charged to the passenger.
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        description: Payment method code.
+
+      - name: payment_type_description
+        description: Human-readable payment method description from the payment type lookup seed.
+
+      - name: batch_month
+        description: Month in which the source data batch was ingested (YYYY-MM).

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_yellow_trips
+    description: >
+      Staging model for NYC Yellow Taxi trip data.
+      Standardizes column names and data types from the raw
+      yellow_trips source for downstream transformations.
+
+    columns:
+      - name: vendor_id
+        description: Taxi technology provider.
+        data_tests:
+          - not_null
+
+      - name: rate_code_id
+        description: Rate code at the end of the trip.
+
+      - name: pickup_location_id
+        description: TLC Taxi Zone where the trip started.
+
+      - name: dropoff_location_id
+        description: TLC Taxi Zone where the trip ended.
+
+      - name: pickup_datetime
+        description: Date and time when the trip began.
+        data_tests:
+          - not_null
+
+      - name: dropoff_datetime
+        description: Date and time when the trip ended.
+
+      - name: store_and_fwd_flag
+        description: Indicates whether the trip record was stored before being forwarded.
+
+      - name: passenger_count
+        description: Number of passengers.
+
+      - name: trip_distance
+        description: Trip distance in miles.
+
+      - name: fare_amount
+        description: Metered fare.
+
+      - name: extra
+        description: Miscellaneous surcharges.
+
+      - name: mta_tax
+        description: MTA tax.
+
+      - name: tip_amount
+        description: Tip amount.
+
+      - name: tolls_amount
+        description: Total toll charges.
+
+      - name: improvement_surcharge
+        description: Improvement surcharge.
+
+      - name: total_amount
+        description: Total amount charged.
+
+      - name: payment_type
+        description: Payment method code.
+
+      - name: batch_month
+        description: Month in which the data was ingested.

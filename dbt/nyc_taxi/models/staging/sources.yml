@@ -1,0 +1,84 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw NYC Taxi trip data loaded by the ingestion pipeline.
+    database: admin
+    schema: raw
+
+    tables:
+      - name: yellow_trips
+        description: Raw Yellow Taxi trip records.
+
+        columns:
+          - name: VendorID
+            description: Taxi technology provider.
+
+          - name: tpep_pickup_datetime
+            description: Date and time when the meter was engaged.
+
+          - name: tpep_dropoff_datetime
+            description: Date and time when the meter was disengaged.
+
+          - name: passenger_count
+            description: Number of passengers.
+
+          - name: trip_distance
+            description: Trip distance in miles.
+
+          - name: RatecodeID
+            description: Rate code used for the trip.
+
+          - name: store_and_fwd_flag
+            description: Whether the trip record was stored before forwarding.
+
+          - name: PULocationID
+            description: Pickup Taxi Zone ID.
+
+          - name: DOLocationID
+            description: Dropoff Taxi Zone ID.
+
+          - name: payment_type
+            description: Payment method.
+
+          - name: fare_amount
+            description: Metered fare.
+
+          - name: extra
+            description: Miscellaneous surcharges.
+
+          - name: mta_tax
+            description: MTA tax.
+
+          - name: tip_amount
+            description: Tip amount.
+
+          - name: tolls_amount
+            description: Total toll charges.
+
+          - name: improvement_surcharge
+            description: Improvement surcharge.
+
+          - name: total_amount
+            description: Total amount charged.
+
+          - name: congestion_surcharge
+            description: Congestion surcharge.
+
+          - name: airport_fee
+            description: Airport fee.
+
+          - name: batch_month
+            description: Month in which this batch was ingested.
+
+        config:
+          loaded_at_field: tpep_pickup_datetime
+
+    config:
+      freshness:
+        warn_after:
+          count: 24
+          period: hour
+        error_after:
+          count: 48
+          period: hour

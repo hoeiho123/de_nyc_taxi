@@ -1,0 +1,157 @@
+[0m13:41:00.344089 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7320b23c8fb0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7320b362b740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7320b30f8bf0>]}
+
+
+============================== 13:41:00.347742 | b640851a-e1f7-44a4-bee2-60bfa642ce4e ==============================
+[0m13:41:00.347742 [info ] [MainThread]: Running with dbt=1.12.0
+[0m13:41:00.348372 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'no_print': 'None', 'log_path': 'logs', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'profiles_dir': '/home/hieu-hs/.dbt', 'empty': 'None', 'hints_enabled': 'True', 'use_experimental_parser': 'False', 'log_format': 'default', 'warn_error': 'None', 'partial_parse': 'True', 'target_path': 'None', 'invocation_command': 'dbt init', 'static_parser': 'True', 'log_cache_events': 'False', 'fail_fast': 'False', 'quiet': 'False', 'version_check': 'True', 'printer_width': '80', 'indirect_selection': 'eager', 'debug': 'False', 'send_anonymous_usage_stats': 'True', 'write_json': 'True'}
+[0m13:41:06.960996 [debug] [MainThread]: Starter project path: /home/hieu-hs/Documents/de-docker/dbt/.venv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m13:41:06.965194 [info ] [MainThread]: Setting up your profile.
+[0m13:41:36.406853 [info ] [MainThread]: Profile nyc_taxi written to /home/hieu-hs/.dbt/profiles.yml using target's profile_template.yml and your supplied values.
+[0m13:41:36.420950 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m13:41:36.422304 [info ] [MainThread]: dbt version: 1.12.0
+[0m13:41:36.423115 [info ] [MainThread]: python version: 3.12.3
+[0m13:41:36.423709 [info ] [MainThread]: python path: /home/hieu-hs/Documents/de-docker/dbt/.venv/bin/python
+[0m13:41:36.424327 [info ] [MainThread]: os info: Linux-7.0.0-28-generic-x86_64-with-glibc2.39
+[0m13:41:36.454397 [info ] [MainThread]: Using profiles dir at /home/hieu-hs/.dbt
+[0m13:41:36.455081 [info ] [MainThread]: Using profiles.yml file at /home/hieu-hs/.dbt/profiles.yml
+[0m13:41:36.455884 [info ] [MainThread]: Using dbt_project.yml file at /home/hieu-hs/Documents/de-docker/dbt/nyc_taxi/dbt_project.yml
+[0m13:41:36.457302 [info ] [MainThread]: adapter type: postgres
+[0m13:41:36.458036 [info ] [MainThread]: adapter version: 1.11.0
+[0m13:41:36.583333 [info ] [MainThread]: Configuration:
+[0m13:41:36.583909 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m13:41:36.584349 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m13:41:36.584746 [info ] [MainThread]: Required dependencies:
+[0m13:41:36.585138 [debug] [MainThread]: Executing "git --help"
+[0m13:41:36.587743 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m13:41:36.588276 [debug] [MainThread]: STDERR: "b''"
+[0m13:41:36.588671 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m13:41:36.589062 [info ] [MainThread]: Connection:
+[0m13:41:36.589710 [info ] [MainThread]:   host: localhost
+[0m13:41:36.590341 [info ] [MainThread]:   port: 5432
+[0m13:41:36.591026 [info ] [MainThread]:   user: admin
+[0m13:41:36.591555 [info ] [MainThread]:   database: admin
+[0m13:41:36.592293 [info ] [MainThread]:   schema: analytics
+[0m13:41:36.593097 [info ] [MainThread]:   connect_timeout: 10
+[0m13:41:36.593615 [info ] [MainThread]:   role: None
+[0m13:41:36.594003 [info ] [MainThread]:   search_path: None
+[0m13:41:36.594447 [info ] [MainThread]:   keepalives_idle: 0
+[0m13:41:36.595052 [info ] [MainThread]:   sslmode: None
+[0m13:41:36.595866 [info ] [MainThread]:   sslcert: None
+[0m13:41:36.596598 [info ] [MainThread]:   sslkey: None
+[0m13:41:36.597458 [info ] [MainThread]:   sslrootcert: None
+[0m13:41:36.598049 [info ] [MainThread]:   application_name: dbt
+[0m13:41:36.598483 [info ] [MainThread]:   autocommit: False
+[0m13:41:36.598918 [info ] [MainThread]:   retries: 1
+[0m13:41:36.599883 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m13:41:36.700155 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m13:41:36.740581 [debug] [MainThread]: Using postgres connection "debug"
+[0m13:41:36.741093 [debug] [MainThread]: On debug: select 1 as id
+[0m13:41:36.741492 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:41:36.745148 [debug] [MainThread]: Postgres adapter: Got a retryable error when attempting to open a postgres connection.
+1 attempts remaining. Retrying in 0 seconds.
+Error:
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+[0m13:41:36.745962 [debug] [MainThread]: Postgres adapter: Error running SQL: select 1 as id
+[0m13:41:36.746357 [debug] [MainThread]: Postgres adapter: Rolling back transaction.
+[0m13:41:36.746743 [debug] [MainThread]: On debug: No close available on handle
+[0m13:41:36.747092 [info ] [MainThread]:   Connection test: [[31mERROR[0m]
+
+[0m13:41:36.747504 [info ] [MainThread]: [31m1 check failed:[0m
+[0m13:41:36.747892 [info ] [MainThread]: dbt was unable to connect to the specified database.
+The database returned the following error:
+
+  >Database Error
+  connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+  	Is the server running on that host and accepting TCP/IP connections?
+  
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m13:41:36.748292 [info ] [MainThread]: Your new dbt project "nyc_taxi" was created!
+Initialized new project in /home/hieu-hs/Documents/de-docker/dbt/nyc_taxi/nyc_taxi
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m13:41:36.748720 [info ] [MainThread]: [31mYour profile may need adjustments. You can find the logs of `dbt debug` above[0m
+[0m13:41:36.749817 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 36.48376, "process_in_blocks": "85056", "process_kernel_time": 0.220938, "process_mem_max_rss": "121300", "process_out_blocks": "400", "process_user_time": 1.710001}
+[0m13:41:36.750347 [debug] [MainThread]: Command `dbt init` succeeded at 13:41:36.750251 after 36.48 seconds
+[0m13:41:36.750759 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m13:41:36.751141 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7320b362b740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7320b20f2450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7320b2dc5fa0>]}
+[0m13:41:36.751556 [debug] [MainThread]: Flushing usage events
+[0m13:41:38.082911 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:42:37.428702 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c834ff552e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c834eea95b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c8351d7bd40>]}
+
+
+============================== 13:42:37.432577 | 4c21235e-0549-4d25-bdc3-b4a1d9689ea9 ==============================
+[0m13:42:37.432577 [info ] [MainThread]: Running with dbt=1.12.0
+[0m13:42:37.433278 [debug] [MainThread]: running dbt with arguments {'empty': 'None', 'warn_error': 'None', 'no_print': 'None', 'profiles_dir': '/home/hieu-hs/.dbt', 'maximum_seed_size_mib': '1', 'write_json': 'True', 'log_path': 'logs', 'printer_width': '80', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'debug': 'False', 'log_cache_events': 'False', 'send_anonymous_usage_stats': 'True', 'partial_parse': 'True', 'invocation_command': 'dbt debug', 'log_format': 'default', 'introspect': 'True', 'fail_fast': 'False', 'version_check': 'True', 'quiet': 'False', 'use_colors': 'True', 'hints_enabled': 'True', 'static_parser': 'True'}
+[0m13:42:37.447216 [info ] [MainThread]: dbt version: 1.12.0
+[0m13:42:37.447888 [info ] [MainThread]: python version: 3.12.3
+[0m13:42:37.448400 [info ] [MainThread]: python path: /home/hieu-hs/Documents/de-docker/dbt/.venv/bin/python
+[0m13:42:37.449199 [info ] [MainThread]: os info: Linux-7.0.0-28-generic-x86_64-with-glibc2.39
+[0m13:42:37.522359 [info ] [MainThread]: Using profiles dir at /home/hieu-hs/.dbt
+[0m13:42:37.523135 [info ] [MainThread]: Using profiles.yml file at /home/hieu-hs/.dbt/profiles.yml
+[0m13:42:37.523654 [info ] [MainThread]: Using dbt_project.yml file at /home/hieu-hs/Documents/de-docker/dbt/dbt_project.yml
+[0m13:42:37.524234 [info ] [MainThread]: adapter type: postgres
+[0m13:42:37.524647 [info ] [MainThread]: adapter version: 1.11.0
+[0m13:42:37.525074 [info ] [MainThread]: Configuration:
+[0m13:42:37.525451 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m13:42:37.525829 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m13:42:37.526190 [info ] [MainThread]: Required dependencies:
+[0m13:42:37.526569 [debug] [MainThread]: Executing "git --help"
+[0m13:42:37.530724 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m13:42:37.531231 [debug] [MainThread]: STDERR: "b''"
+[0m13:42:37.531598 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m13:42:37.532028 [info ] [MainThread]: Connection:
+[0m13:42:37.532421 [info ] [MainThread]:   host: localhost
+[0m13:42:37.532805 [info ] [MainThread]:   port: 5432
+[0m13:42:37.533171 [info ] [MainThread]:   user: admin
+[0m13:42:37.533525 [info ] [MainThread]:   database: admin
+[0m13:42:37.533893 [info ] [MainThread]:   schema: analytics
+[0m13:42:37.534243 [info ] [MainThread]:   connect_timeout: 10
+[0m13:42:37.534830 [info ] [MainThread]:   role: None
+[0m13:42:37.535515 [info ] [MainThread]:   search_path: None
+[0m13:42:37.535950 [info ] [MainThread]:   keepalives_idle: 0
+[0m13:42:37.536317 [info ] [MainThread]:   sslmode: None
+[0m13:42:37.536687 [info ] [MainThread]:   sslcert: None
+[0m13:42:37.537109 [info ] [MainThread]:   sslkey: None
+[0m13:42:37.537770 [info ] [MainThread]:   sslrootcert: None
+[0m13:42:37.538365 [info ] [MainThread]:   application_name: dbt
+[0m13:42:37.538997 [info ] [MainThread]:   autocommit: False
+[0m13:42:37.539518 [info ] [MainThread]:   retries: 1
+[0m13:42:37.540352 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m13:42:37.631352 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m13:42:37.661996 [debug] [MainThread]: Using postgres connection "debug"
+[0m13:42:37.662492 [debug] [MainThread]: On debug: select 1 as id
+[0m13:42:37.662864 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:42:37.689486 [debug] [MainThread]: SQL status: SELECT 1 in 0.027 seconds
+[0m13:42:37.690509 [debug] [MainThread]: On debug: Close
+[0m13:42:37.690982 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m13:42:37.691526 [info ] [MainThread]: [31m1 check failed:[0m
+[0m13:42:37.691974 [info ] [MainThread]: Project loading failed for the following reason:
+ project path </home/hieu-hs/Documents/de-docker/dbt/dbt_project.yml> not found
+
+[0m13:42:37.693246 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.34968048, "process_in_blocks": "85480", "process_kernel_time": 0.19958, "process_mem_max_rss": "119716", "process_out_blocks": "24", "process_user_time": 1.595635}
+[0m13:42:37.693877 [debug] [MainThread]: Command `dbt debug` failed at 13:42:37.693772 after 0.35 seconds
+[0m13:42:37.694276 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m13:42:37.694670 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c834fbe93d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c835355ff20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c834f839880>]}
+[0m13:42:37.695098 [debug] [MainThread]: Flushing usage events
+[0m13:42:38.914967 [debug] [MainThread]: An error was encountered while trying to flush usage events

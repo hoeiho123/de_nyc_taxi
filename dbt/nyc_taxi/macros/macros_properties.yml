@@ -1,0 +1,24 @@
+version: 2
+
+macros:
+  - name: get_trip_duration_minutes
+    description: >
+      Calculates the duration of a taxi trip in minutes from the pickup and
+      dropoff timestamps using dbt's cross-database `datediff` macro.
+    arguments:
+      - name: pickup_datetime
+        type: timestamp
+        description: Pickup timestamp or timestamp column.
+
+      - name: dropoff_datetime
+        type: timestamp
+        description: Dropoff timestamp or timestamp column.
+
+  - name: get_vendor_data
+    description: >
+      Generates a SQL CASE expression that maps NYC TLC vendor IDs to their
+      corresponding vendor names.
+    arguments:
+      - name: vendor_id_column
+        type: integer
+        description: Column containing the taxi vendor ID.
