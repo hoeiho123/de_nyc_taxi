@@ -4,3 +4,29 @@ docker compose --profile tools run --rm ingest \
   --month 1 \
   --limit 100
 
+ingest.py: download dataset and load it into postgres database
+kestra: make sure to add ingest.py as namespace file.
+
+Build ingest:
+docker build -t my-ingest:latest -f ./ingest/Dockerfile ./ingest
+
+Run ingest:
+docker run --rm \
+  --network de-network \
+  my-ingest:latest \
+  --taxi yellow --year 2020 --month 1 --limit 100 \
+  --db-url "postgresql://admin:admin@postgres:5432/admin"
+
+Build dbt:
+docker build -t custom-dbt:latest -f ./dbt/nyc_taxi/Dockerfile .
+
+Run dbt:
+docker run --rm   --network de-network   -v ~/.dbt:/root/.dbt   custom-dbt:latest   build
+
+pgadmin:
+the data created by dbt is in Servers -> postgres -> Databases -> admin -> Schemas -> analytics.
+
+test query:
+SELECT * 
+FROM analytics.<your_model_name> 
+LIMIT 10;

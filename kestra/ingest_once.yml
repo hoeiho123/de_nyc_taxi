@@ -1,0 +1,23 @@
+id: execute_ingest_once
+namespace: company.team
+
+description: "Ingests raw taxi data into Postgres and executes dbt transformations using custom Docker images"
+
+tasks:
+  - id: run_ingest_script
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: my-ingest:latest
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      networkMode: de-network
+    commands:
+      - python /app/ingest.py --taxi yellow --year 2020 --month 1 --limit 100 --db-url "postgresql://admin:admin@postgres:5432/admin"
+
+  - id: run_dbt_build
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: custom-dbt:latest
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      networkMode: de-network
+    commands:
+      - cd /dbt && dbt build

@@ -1,0 +1,12 @@
+nyc_taxi:
+  outputs:
+    dev:
+      dbname: admin
+      host: postgres
+      pass: admin
+      port: 5432
+      schema: analytics
+      threads: 4
+      type: postgres
+      user: admin
+  target: dev

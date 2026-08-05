@@ -18,7 +18,8 @@ def ingest_month(
     limit: int,
     db_url: str,
 ):
-    csv_gz_filename = f"{taxi_type}_tripdata_{year}-{month:02d}.csv.gz"
+    batch_month = f"{year}-{month:02d}"
+    csv_gz_filename = f"{taxi_type}_tripdata_{batch_month}.csv.gz"
     remote_url = f"{BASE_URL}/{taxi_type}/{csv_gz_filename}"
 
     print(f"Fetching {remote_url} (limit={limit})...")
@@ -30,15 +31,49 @@ def ingest_month(
         low_memory=False,
     )
 
-    df["batch_month"] = f"{year}-{month:02d}"
-
+    df["batch_month"] = batch_month
+    table_name = f"{taxi_type}_trips"
     engine = create_engine(db_url)
 
     with engine.begin() as conn:
+        # 1. Ensure target schema exists
         conn.execute(text("CREATE SCHEMA IF NOT EXISTS raw;"))
 
-    table_name = f"{taxi_type}_trips"
+        # 2. Check if table exists
+        table_exists = conn.execute(
+            text("""
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM information_schema.tables
+                    WHERE table_schema = 'raw'
+                      AND table_name = :table_name
+                )
+            """),
+            {"table_name": table_name},
+        ).scalar()
 
+        # 3. Check if batch is already ingested
+        if table_exists:
+            batch_exists = conn.execute(
+                text(f"""
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM raw.{table_name}
+                        WHERE batch_month = :batch_month
+                    )
+                """),
+                {"batch_month": batch_month},
+            ).scalar()
+
+            if batch_exists:
+                print(
+                    f"✓ Batch {batch_month} already exists in raw.{table_name}. "
+                    "Skipping ingestion."
+                )
+                engine.dispose()
+                return
+
+    # 4. Ingest data into PostgreSQL
     print(f"Loading {len(df)} rows into raw.{table_name}...")
 
     df.to_sql(
@@ -54,7 +89,7 @@ def ingest_month(
 
     print(
         f"✓ Successfully loaded {len(df)} rows "
-        f"into raw.{table_name} for batch {year}-{month:02d}"
+        f"into raw.{table_name} for batch {batch_month}"
     )
 
 
