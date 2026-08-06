@@ -1,28 +1,90 @@
-ingest.py: download dataset and load it into postgres database
-kestra: make sure to add ingest.py as namespace file.
+This project use the chapter 04-data analytics engineering from Data Zoomcamp as a reference, with different tools:
+ PostgreSQL, dbt,Kestra, Docker, Python
 
-Build ingest:
-docker build -t my-ingest:latest -f ./ingest/Dockerfile ./ingest
+Data source:
+https://github.com/DataTalksClub/nyc-tlc-data
 
-Run ingest:
+# Building the Ingestion Image
+
+```bash
+docker build \
+    -t my-ingest:latest \
+    -f ./ingest/Dockerfile \
+    ./ingest
+```
+
+# Running Ingestion
+
+```bash
 docker run --rm \
-  --network de-network \
-  my-ingest:latest \
-  --taxi yellow --year 2020 --month 1 --limit 100 \
-  --db-url "postgresql://admin:admin@postgres:5432/admin"
+    --network de-network \
+    my-ingest:latest \
+    --taxi yellow \
+    --year 2020 \
+    --month 1 \
+    --limit 100 \
+    --db-url "postgresql://admin:admin@postgres:5432/admin"
+```
 
-Build dbt:
-docker build -t custom-dbt:latest -f ./dbt/nyc_taxi/Dockerfile .
+The ingestion script:
+1. Downloads the selected monthly dataset.
+2. Reads the compressed CSV using pandas.
+3. Creates the `raw` schema if it does not already exist.
+4. Loads the data into PostgreSQL.
 
-Run dbt:
-docker run --rm   --network de-network   -v ~/.dbt:/root/.dbt   custom-dbt:latest   build
+# Building the dbt Image
 
-pgadmin:
-the data created by dbt is in Servers -> postgres -> Databases -> admin -> Schemas -> analytics.
+```bash
+docker build \
+    -t custom-dbt:latest \
+    -f ./dbt/nyc_taxi/Dockerfile .
+```
 
-test query:
-SELECT * 
-FROM analytics.<your_model_name> 
+# Running dbt
+
+```bash
+docker run --rm \
+    --network de-network \
+    -v ~/.dbt:/root/.dbt \
+    custom-dbt:latest \
+    build
+```
+
+# Viewing Results
+
+Example query:
+
+```sql
+SELECT 
+FROM analytics.<your_model_name>
 LIMIT 10;
+```
 
-for kestra incremental ingestion by month, i create a volume for container my-ingest, create a month.txt. when kestra runs, it will read this file first, run the month data and increment the month number.
+# Kestra Integration
+
+To support incremental loading, the ingestion container mounts a persistent volume containing a `month.txt` file.
+
+Workflow logic:
+
+1. Read the current month from `month.txt`.
+2. Execute `ingest.py` using that month.
+3. Update `month.txt` with the next month.
+4. Repeat until all months have been processed.
+
+This allows the workflow to resume from the last processed month without reloading previous datasets.
+
+# Docker Network
+
+All services communicate through the shared Docker network de-network
+
+
+This allows containers to reference PostgreSQL using the hostname postgres
+Workflow
+
+1. Start infrastructure using Docker Compose.
+2. Build the ingestion image.
+3. Run the ingestion container to load raw data.
+4. Build the dbt image.
+5. Execute `dbt build`.
+6. Verify transformed tables in pgAdmin.
+7. Use Kestra to automate monthly incremental ingestion.
