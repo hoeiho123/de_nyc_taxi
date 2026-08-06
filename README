@@ -4,6 +4,8 @@ This project use the chapter 04-data analytics engineering from Data Zoomcamp as
 Data source:
 https://github.com/DataTalksClub/nyc-tlc-data
 
+for dbt, build and test local with uv. run uv install dbt-postgres
+
 # Building the Ingestion Image
 
 ```bash
