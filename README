@@ -1,9 +1,3 @@
-docker compose --profile tools run --rm ingest \
-  --taxi yellow \
-  --year 2020 \
-  --month 1 \
-  --limit 100
-
 ingest.py: download dataset and load it into postgres database
 kestra: make sure to add ingest.py as namespace file.
 
@@ -30,3 +24,5 @@ test query:
 SELECT * 
 FROM analytics.<your_model_name> 
 LIMIT 10;
+
+for kestra incremental ingestion by month, i create a volume for container my-ingest, create a month.txt. when kestra runs, it will read this file first, run the month data and increment the month number.

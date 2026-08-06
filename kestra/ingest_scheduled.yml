@@ -1,0 +1,62 @@
+id: execute_ingest_once
+namespace: company.team
+description: "Ingests raw taxi data into Postgres and executes dbt transformations, tracking state in a persistent local text file"
+
+triggers:
+  - id: every_five_minutes
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "*/5 * * * *"
+
+tasks:
+  - id: process_and_increment
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: my-ingest:latest
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      networkMode: de-network
+      volumes:
+        - de-state-vol:/de-docker
+    commands:
+      - |
+        STATE_FILE="/de-docker/month.txt"
+
+        # Initialize file if missing
+        if [ ! -f "$STATE_FILE" ]; then
+          echo "1" > "$STATE_FILE"
+        fi
+
+        CURRENT_MONTH=$(cat "$STATE_FILE")
+
+        if [ "$CURRENT_MONTH" -gt 12 ]; then
+          echo "Reached limit ($CURRENT_MONTH > 12). Skipping ingestion."
+          exit 0
+        fi
+
+        echo "Running ingestion for Month $CURRENT_MONTH..."
+        python /app/ingest.py --taxi yellow --year 2020 --month "$CURRENT_MONTH" --limit 100 --db-url "postgresql://admin:admin@postgres:5432/admin"
+
+        NEXT_MONTH=$((CURRENT_MONTH + 1))
+        echo "$NEXT_MONTH" > "$STATE_FILE"
+        echo "Updated state file to next month: $NEXT_MONTH"
+
+  - id: run_dbt_build
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: custom-dbt:latest
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      networkMode: de-network
+      volumes:
+        - de-state-vol:/de-docker
+    commands:
+      - |
+        STATE_FILE="/de-docker/month.txt"
+        
+        if [ -f "$STATE_FILE" ]; then
+          CURRENT_MONTH=$(cat "$STATE_FILE")
+          if [ "$CURRENT_MONTH" -gt 13 ]; then
+            echo "Skipping dbt build."
+            exit 0
+          fi
+        fi
+
+        cd /dbt && dbt build

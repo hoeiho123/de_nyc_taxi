@@ -2,7 +2,7 @@ nyc_taxi:
   outputs:
     dev:
       dbname: admin
-      host: postgres
+      host: localhost
       pass: admin
       port: 5432
       schema: analytics
